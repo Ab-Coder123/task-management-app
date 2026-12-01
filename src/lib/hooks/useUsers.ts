@@ -16,6 +16,7 @@ export function useUsers() {
       authApi.updateUser(id, data),
     onSuccess: (updatedUser) => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['teams'] });
       // Notify admin if user status changed
       if (updatedUser.status === 'approved') {
         notificationsApi.addNotification({
@@ -31,6 +32,7 @@ export function useUsers() {
     mutationFn: authApi.deleteUser,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['teams'] });
     },
   });
 
