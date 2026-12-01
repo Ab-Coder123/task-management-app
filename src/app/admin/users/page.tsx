@@ -33,6 +33,7 @@ export default function AdminUsersPage() {
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   const allowRoleChanges = canChangeUserRoles(currentUser?.role);
+  const leaderHasNoTeam = !allowRoleChanges && !currentUser?.teamId && !currentUser?.team;
   const filteredUsers = users.filter((u) => {
     if (teamFilter === 'all') return true;
     return u.teamId === teamFilter || u.team === teamFilter;
@@ -52,13 +53,23 @@ export default function AdminUsersPage() {
     }
   };
 
+  const handleAssignTeam = async (userId: string, teamId: string) => {
+    if (!teamId) return;
+    try {
+      await updateUser({ id: userId, data: { teamId } });
+      toast.success('تم تحديث فريق المستخدم بنجاح.');
+    } catch (err: any) {
+      toast.error(err?.message || 'فشل تعيين الفريق للمستخدم.');
+    }
+  };
+
   const handleApprove = async (id: string) => {
     try {
       await updateUser({ id, data: { status: 'approved' } });
       toast.success('تمت الموافقة على الحساب وتنشيطه بنجاح!');
-    } catch (err) {
+    } catch (err: any) {
       console.error('Approve failed', err);
-      toast.error('فشلت عملية الموافقة على المستخدم.');
+      toast.error(err?.message || 'فشلت عملية الموافقة على المستخدم.');
     }
   };
 
@@ -66,9 +77,9 @@ export default function AdminUsersPage() {
     try {
       await updateUser({ id, data: { status: 'rejected' } });
       toast.success('تم رفض حساب المستخدم بنجاح.');
-    } catch (err) {
+    } catch (err: any) {
       console.error('Reject failed', err);
-      toast.error('فشلت عملية رفض المستخدم.');
+      toast.error(err?.message || 'فشلت عملية رفض المستخدم.');
     }
   };
 
@@ -77,9 +88,9 @@ export default function AdminUsersPage() {
     try {
       await deleteUser(deleteTargetId);
       toast.success('تم حذف حساب المستخدم نهائياً بنجاح.');
-    } catch (err) {
+    } catch (err: any) {
       console.error('Delete user failed', err);
-      toast.error('فشلت عملية حذف حساب المستخدم.');
+      toast.error(err?.message || 'فشلت عملية حذف حساب المستخدم.');
     } finally {
       setDeleteTargetId(null);
     }
@@ -122,11 +133,19 @@ export default function AdminUsersPage() {
         }
       />
 
+      {leaderHasNoTeam && (
+        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 dark:border-transparent px-4 py-3 text-xs font-bold text-amber-700 dark:text-amber-300">
+          حسابك غير مرتبط بفريق حتى الآن. يرجى التوجه إلى صفحة إدارة الفِرق لاختيار فريقك أو إنشاء فريق جديد لإدارة أعضائه.
+        </div>
+      )}
+
       <div className="animate-fade-in">
         <UserTable
           users={filteredUsers}
+          teams={teams}
           canChangeRoles={allowRoleChanges}
           onToggleRole={handleToggleRole}
+          onAssignTeam={handleAssignTeam}
           onApprove={handleApprove}
           onReject={handleReject}
           onDelete={(id) => setDeleteTargetId(id)}

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { User } from '@/lib/types';
+import { Team, User } from '@/lib/types';
 import UserStatusBadge from './UserStatusBadge';
 import { formatDate } from '@/lib/utils';
 import { Check, X, Trash2, ArrowLeftRight } from 'lucide-react';
@@ -10,11 +10,13 @@ import { getRoleLabel, isSuperAdmin, isTeamLeader, normalizeRole } from '@/lib/a
 
 interface UserTableProps {
   users: User[];
+  teams?: Team[];
   canChangeRoles?: boolean;
   onApprove: (id: string) => void;
   onReject: (id: string) => void;
   onDelete: (id: string) => void;
   onToggleRole?: (user: User) => void;
+  onAssignTeam?: (userId: string, teamId: string) => void;
 }
 
 const AVATAR_COLORS = [
@@ -49,7 +51,7 @@ const rowVariants = {
   }
 };
 
-export default function UserTable({ users, canChangeRoles = false, onApprove, onReject, onDelete, onToggleRole }: UserTableProps) {
+export default function UserTable({ users, teams = [], canChangeRoles = false, onApprove, onReject, onDelete, onToggleRole, onAssignTeam }: UserTableProps) {
   if (users.length === 0) {
     return (
       <div className="text-center py-16 rounded-2xl bg-card shadow-200">
@@ -121,8 +123,26 @@ export default function UserTable({ users, canChangeRoles = false, onApprove, on
                 {/* Team & Job Title */}
                 <td className="px-6 py-4">
                   <div>
-                    <p className="text-xs font-bold text-foreground">{displayTeam}</p>
-                    <p className="text-[11px] text-primary font-semibold mt-0.5">{displayJob}</p>
+                    {canChangeRoles && onAssignTeam && teams.length > 0 && !isSuperAdmin(user.role) ? (
+                      <select
+                        value={user.teamId || ''}
+                        onChange={(e) => onAssignTeam(user._id, e.target.value)}
+                        aria-label={`تعيين فريق للمستخدم ${user.username}`}
+                        className="px-2.5 py-1 rounded-lg bg-muted/40 dark:bg-[#101828] border border-border/60 dark:border-transparent text-xs font-bold text-foreground cursor-pointer max-w-[190px]"
+                      >
+                        <option value="" disabled>
+                          {displayTeam === 'غير محدد' ? 'غير محدد — اختر فريقاً' : displayTeam}
+                        </option>
+                        {teams.map((t) => (
+                          <option key={t._id} value={t._id}>
+                            {t.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <p className="text-xs font-bold text-foreground">{displayTeam}</p>
+                    )}
+                    <p className="text-[11px] text-primary font-semibold mt-1">{displayJob}</p>
                   </div>
                 </td>
 

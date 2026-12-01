@@ -16,11 +16,12 @@ export const usersApi = {
         });
     },
 
-    updateUser: (id: string, userData: Partial<User>) => {
-        return apiFetch<User>(`/api/auth/updateusers_id=${id}`, {
+    updateUser: async (id: string, userData: Partial<User>): Promise<User> => {
+        const res = await apiFetch<{ user?: User; message?: string } | User>(`/api/auth/updateusers_id=${id}`, {
             method: 'PUT',
             bodyData: userData,
         });
+        return (res as { user?: User }).user || (res as User);
     },
 
     deleteUser: (id: string) => {
