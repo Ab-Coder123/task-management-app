@@ -25,9 +25,9 @@ export default function UserStatusBadge({ status }: UserStatusBadgeProps) {
   };
 
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border shadow-100 ${styles[status]}`}>
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[11px] font-bold px-3 py-1 rounded-full border shadow-100 ${styles[status]}`}>
       <span 
-        className="h-1.5 w-1.5 rounded-full animate-pulse" 
+        className="h-1.5 w-1.5 rounded-full shrink-0" 
         style={{ backgroundColor: dots[status] }} 
       />
       {labels[status]}

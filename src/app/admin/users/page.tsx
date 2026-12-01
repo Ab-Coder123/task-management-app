@@ -12,6 +12,7 @@ import { canChangeUserRoles, isTeamLeader } from '@/lib/auth/permissions';
 import { User } from '@/lib/types';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 
 const pageVariants = {
   hidden: { opacity: 0, y: 15 },
@@ -117,18 +118,21 @@ export default function AdminUsersPage() {
         }
         action={
           allowRoleChanges && teams.length > 0 ? (
-            <select
-              value={teamFilter}
-              onChange={(e) => setTeamFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-card dark:bg-[#101828] border border-border/70 dark:border-transparent text-xs font-bold text-foreground cursor-pointer"
-            >
-              <option value="all">كل الفِرق ({users.length})</option>
-              {teams.map((t) => (
-                <option key={t._id} value={t._id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative inline-flex items-center">
+              <select
+                value={teamFilter}
+                onChange={(e) => setTeamFilter(e.target.value)}
+                className="appearance-none pr-4 pl-9 py-2 rounded-xl bg-card dark:bg-[#101828] border border-border/70 dark:border-white/[0.06] text-xs font-bold text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/40 shadow-sm"
+              >
+                <option value="all">كل الفِرق ({users.length})</option>
+                {teams.map((t) => (
+                  <option key={t._id} value={t._id}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-muted-foreground" />
+            </div>
           ) : null
         }
       />

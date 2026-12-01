@@ -4,7 +4,7 @@ import React from 'react';
 import { Team, User } from '@/lib/types';
 import UserStatusBadge from './UserStatusBadge';
 import { formatDate } from '@/lib/utils';
-import { Check, X, Trash2, ArrowLeftRight } from 'lucide-react';
+import { Check, X, Trash2, ArrowLeftRight, ChevronDown, Crown, ShieldCheck, User as UserIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getRoleLabel, isSuperAdmin, isTeamLeader, normalizeRole } from '@/lib/auth/permissions';
 
@@ -73,120 +73,152 @@ export default function UserTable({ users, teams = [], canChangeRoles = false, o
   };
 
   return (
-    <div className="w-full overflow-x-auto rounded-2xl bg-card dark:bg-[#0f172a] dark:border-transparent shadow-300 dark:shadow-2xl">
-      <table className="w-full min-w-[820px] text-right border-collapse">
+    <div className="w-full overflow-x-auto rounded-2xl bg-card dark:bg-[#0f172a] border border-border/50 dark:border-transparent shadow-300 dark:shadow-2xl">
+      <table className="w-full min-w-[960px] text-right border-collapse">
         <thead>
-          <tr className="bg-muted/30 text-xs font-bold text-muted-foreground/80 uppercase tracking-wider">
-            <th className="px-6 py-4">المستخدم</th>
-            <th className="px-6 py-4">القسم / الوظيفة</th>
-            <th className="px-6 py-4">تاريخ التسجيل</th>
-            <th className="px-6 py-4">الصلاحية</th>
-            <th className="px-6 py-4">الحالة</th>
-            <th className="px-6 py-4">الإجراءات</th>
+          <tr className="bg-muted/40 dark:bg-[#131d31]/80 text-[11px] font-bold text-muted-foreground tracking-wide">
+            <th className="px-5 py-3.5 whitespace-nowrap">المستخدم</th>
+            <th className="px-4 py-3.5 whitespace-nowrap">القسم / الوظيفة</th>
+            <th className="px-4 py-3.5 whitespace-nowrap">تاريخ التسجيل</th>
+            <th className="px-4 py-3.5 whitespace-nowrap">الصلاحية</th>
+            <th className="px-4 py-3.5 whitespace-nowrap">الحالة</th>
+            <th className="px-5 py-3.5 whitespace-nowrap text-left">الإجراءات</th>
           </tr>
         </thead>
         <motion.tbody
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="divide-y divide-border/20 text-sm text-foreground"
+          className="divide-y divide-border/20 dark:divide-white/[0.06] text-sm text-foreground"
         >
           {users.map((user) => {
             const ac = avatarColor(user.username || 'غ م');
             const canonicalRole = normalizeRole(user.role);
             const displayTeam = user.team || (canonicalRole === 'super_admin' ? 'الإدارة العامة' : 'غير محدد');
             const displayJob = user.jobTitle || getRoleLabel(user.role);
+            const isUnassigned = !user.teamId && displayTeam === 'غير محدد';
 
             return (
               <motion.tr
                 key={user._id}
                 variants={rowVariants}
-                className="hover:bg-muted/20 transition-colors duration-200"
+                className="hover:bg-muted/25 dark:hover:bg-white/[0.025] transition-colors duration-200"
               >
 
                 {/* User Identity */}
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-3">
+                <td className="px-5 py-3.5">
+                  <div className="flex items-center gap-3 min-w-[200px]">
                     <div
-                      className="h-9 w-9 rounded-full flex items-center justify-center text-xs font-bold uppercase"
+                      className="h-9 w-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold uppercase"
                       style={{ background: ac.bg, border: `1.5px solid ${ac.border}`, color: ac.text }}
                     >
                       {user.username.substring(0, 2)}
                     </div>
-                    <div>
-                      <p className="font-bold text-foreground">{user.username}</p>
-                      <p className="text-xs text-muted-foreground font-semibold mt-0.5">{user.email}</p>
+                    <div className="min-w-0">
+                      <p className="font-bold text-sm text-foreground truncate max-w-[200px]">{user.username}</p>
+                      <p className="text-xs text-muted-foreground font-medium mt-0.5 truncate max-w-[220px]" dir="ltr">
+                        {user.email}
+                      </p>
                     </div>
                   </div>
                 </td>
 
                 {/* Team & Job Title */}
-                <td className="px-6 py-4">
-                  <div>
+                <td className="px-4 py-3.5">
+                  <div className="flex flex-col items-start">
                     {canChangeRoles && onAssignTeam && teams.length > 0 && !isSuperAdmin(user.role) ? (
-                      <select
-                        value={user.teamId || ''}
-                        onChange={(e) => onAssignTeam(user._id, e.target.value)}
-                        aria-label={`تعيين فريق للمستخدم ${user.username}`}
-                        className="px-2.5 py-1 rounded-lg bg-muted/40 dark:bg-[#101828] border border-border/60 dark:border-transparent text-xs font-bold text-foreground cursor-pointer max-w-[190px]"
-                      >
-                        <option value="" disabled>
-                          {displayTeam === 'غير محدد' ? 'غير محدد — اختر فريقاً' : displayTeam}
-                        </option>
-                        {teams.map((t) => (
-                          <option key={t._id} value={t._id}>
-                            {t.name}
+                      <div className="relative inline-flex items-center w-full min-w-[185px] max-w-[215px]">
+                        <select
+                          value={user.teamId || ''}
+                          onChange={(e) => onAssignTeam(user._id, e.target.value)}
+                          aria-label={`تعيين فريق للمستخدم ${user.username}`}
+                          className={`w-full appearance-none pr-3 pl-8 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
+                            isUnassigned
+                              ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25 dark:border-amber-500/20 hover:bg-amber-500/15'
+                              : 'bg-muted/40 dark:bg-[#162033] text-foreground border-border/60 dark:border-white/[0.06] hover:dark:bg-[#1c2840]'
+                          }`}
+                        >
+                          <option value="" disabled>
+                            {displayTeam === 'غير محدد' ? 'غير محدد — اختر فريقاً' : displayTeam}
                           </option>
-                        ))}
-                      </select>
+                          {teams.map((t) => (
+                            <option key={t._id} value={t._id}>
+                              {t.name}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                      </div>
                     ) : (
-                      <p className="text-xs font-bold text-foreground">{displayTeam}</p>
+                      <p className="text-xs font-bold text-foreground whitespace-nowrap">{displayTeam}</p>
                     )}
-                    <p className="text-[11px] text-primary font-semibold mt-1">{displayJob}</p>
+                    <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-1.5 whitespace-nowrap">
+                      {displayJob}
+                    </p>
                   </div>
                 </td>
 
                 {/* Registration Date */}
-                <td className="px-6 py-4 text-muted-foreground font-semibold">
+                <td className="px-4 py-3.5 text-xs text-muted-foreground font-semibold whitespace-nowrap">
                   {formatArabicDate(user.createdAt)}
                 </td>
 
                 {/* Role */}
-                <td className="px-6 py-4">
-                  <span className={`inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border shadow-100 ${
-                    canonicalRole === 'super_admin'
-                      ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
-                      : canonicalRole === 'team_leader'
-                      ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20'
-                      : 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20'
-                  }`}>
-                    {getRoleLabel(user.role)}
+                <td className="px-4 py-3.5 whitespace-nowrap">
+                  <span
+                    title={getRoleLabel(user.role)}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-bold px-3 py-1 rounded-xl border shadow-100 ${
+                      canonicalRole === 'super_admin'
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+                        : canonicalRole === 'team_leader'
+                        ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20'
+                        : 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20'
+                    }`}
+                  >
+                    {canonicalRole === 'super_admin' ? (
+                      <>
+                        <Crown className="h-3.5 w-3.5 shrink-0" />
+                        <span>مدير المنصة</span>
+                      </>
+                    ) : canonicalRole === 'team_leader' ? (
+                      <>
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                        <span>قائد فريق</span>
+                      </>
+                    ) : (
+                      <>
+                        <UserIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>عضو فريق</span>
+                      </>
+                    )}
                   </span>
                 </td>
 
                 {/* Status Badge */}
-                <td className="px-6 py-4">
+                <td className="px-4 py-3.5 whitespace-nowrap">
                   <UserStatusBadge status={user.status} />
                 </td>
 
                 {/* Action Operations */}
-                <td className="px-6 py-4 text-left">
-                  <div className="flex items-center justify-start gap-1.5">
+                <td className="px-5 py-3.5 whitespace-nowrap">
+                  <div className="flex items-center justify-end gap-2">
                     {user.status === 'pending' && (
                       <>
                         <button
+                          type="button"
                           onClick={() => onApprove(user._id)}
-                          className="p-2 rounded-xl text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all shadow-100 cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center rounded-xl text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all shadow-100 cursor-pointer"
                           title="موافقة"
                         >
-                          <Check className="h-4.5 w-4.5" />
+                          <Check className="h-4 w-4" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => onReject(user._id)}
-                          className="p-2 rounded-xl text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all shadow-100 cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center rounded-xl text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all shadow-100 cursor-pointer"
                           title="رفض"
                         >
-                          <X className="h-4.5 w-4.5" />
+                          <X className="h-4 w-4" />
                         </button>
                       </>
                     )}
@@ -194,19 +226,20 @@ export default function UserTable({ users, teams = [], canChangeRoles = false, o
                       <button
                         type="button"
                         onClick={() => onToggleRole(user)}
-                        className="p-2 rounded-xl text-blue-600 dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 transition-all shadow-100 cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-xl text-blue-600 dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 transition-all shadow-100 cursor-pointer"
                         title={isTeamLeader(user.role) ? 'تحويل لعضو فريق' : 'ترقية لقائد فريق'}
                       >
-                        <ArrowLeftRight className="h-3.5 w-3.5" />
+                        <ArrowLeftRight className="h-4 w-4" />
                       </button>
                     )}
                     {!isSuperAdmin(user.role) && (
                       <button
+                        type="button"
                         onClick={() => onDelete(user._id)}
-                        className="p-2 rounded-xl text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all shadow-100 cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-xl text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all shadow-100 cursor-pointer"
                         title="حذف المستخدم"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     )}
                   </div>
