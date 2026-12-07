@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import BrandIdentity from '@/components/shared/BrandLogo';
 
 export default function LandingFooter() {
   return (
@@ -41,19 +42,7 @@ export default function LandingFooter() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-8 pt-10 border-t border-border/60 dark:border-transparent text-right">
           {/* Brand Column */}
           <div className="col-span-2 sm:col-span-4 lg:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 dark:bg-slate-800/90 shadow-100">
-                <span className="text-lg leading-none select-none" aria-hidden="true">
-                  ✔️
-                </span>
-              </div>
-              <div>
-                <span className="text-base font-extrabold text-foreground block leading-none">
-                  مدير المهام
-                </span>
-                <span className="text-[10px] font-bold text-primary">TaskSaaS</span>
-              </div>
-            </div>
+            <BrandIdentity />
             <p className="text-xs text-muted-foreground max-w-xs leading-relaxed">
               منصة عربية لإدارة مهام الفِرق والشركات بخصوصية عالية وتتبع تقدم مستقل لكل عضو.
             </p>
@@ -64,8 +53,13 @@ export default function LandingFooter() {
             <p className="text-xs font-extrabold text-foreground">المنصة</p>
             <ul className="space-y-2 text-xs text-muted-foreground font-medium">
               <li>
-                <a href="/#showcase" className="hover:text-primary transition-colors">
-                  معاينة التطبيق
+                <Link href="/catalog" className="hover:text-primary transition-colors">
+                  كتالوج النظام والصلاحيات
+                </Link>
+              </li>
+              <li>
+                <a href="/#pricing" className="hover:text-primary transition-colors">
+                  السعر الموحّد للنسخة
                 </a>
               </li>
               <li>
@@ -76,11 +70,6 @@ export default function LandingFooter() {
               <li>
                 <a href="/#features" className="hover:text-primary transition-colors">
                   المميزات الهندسية
-                </a>
-              </li>
-              <li>
-                <a href="/#faq" className="hover:text-primary transition-colors">
-                  الأسئلة الشائعة
                 </a>
               </li>
               <li>

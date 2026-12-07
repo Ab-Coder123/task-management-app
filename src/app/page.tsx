@@ -5,6 +5,7 @@ import LandingHero from '@/components/landing/LandingHero';
 import LandingHowItWorks from '@/components/landing/LandingHowItWorks';
 import LandingFeatures from '@/components/landing/LandingFeatures';
 import LandingDepartments from '@/components/landing/LandingDepartments';
+import LandingPricing from '@/components/landing/LandingPricing';
 import LandingRolesFaq from '@/components/landing/LandingRolesFaq';
 import LandingFooter from '@/components/landing/LandingFooter';
 
@@ -18,6 +19,7 @@ export default function HomePage() {
         <LandingHowItWorks />
         <LandingFeatures />
         <LandingDepartments />
+        <LandingPricing />
         <LandingRolesFaq />
       </main>
       <LandingFooter />

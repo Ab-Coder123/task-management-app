@@ -9,6 +9,7 @@ import { getHomeRoute, getNavItemsForRole, getRoleLabel, normalizeRole } from '@
 import * as Icons from 'lucide-react';
 import { LogOut } from 'lucide-react';
 import { getAvatarFallback } from '@/lib/utils';
+import BrandIdentity from '@/components/shared/BrandLogo';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -29,10 +30,7 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="flex h-16 items-center px-6">
         <Link href={getHomeRoute(role)} className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 dark:bg-gradient-to-tr dark:from-blue-600 dark:to-indigo-500 border border-primary/20 dark:border-transparent text-primary dark:text-white shadow-200 transition-colors">
-            <Icons.Trello className="h-5 w-5" />
-          </div>
-          <span className="text-base font-bold text-foreground tracking-tight">مدير المهام</span>
+          <BrandIdentity showSubtitle={false} />
         </Link>
       </div>
 

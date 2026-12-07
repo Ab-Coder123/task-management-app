@@ -16,6 +16,7 @@ export function middleware(request: NextRequest) {
   const isLandingPage = pathname === '/';
   const isPublicUtilityPage =
     pathname.startsWith('/download') ||
+    pathname.startsWith('/catalog') ||
     pathname.startsWith('/offline');
   const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/register');
   const isWaitingPage = pathname.startsWith('/waiting-approval');

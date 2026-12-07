@@ -3,10 +3,13 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import Link from 'next/link';
-import { LogIn, Mail, Lock } from 'lucide-react';
+import { Mail, Lock } from 'lucide-react';
+import { GeometricTLogoMark } from '@/components/shared/BrandLogo';
+import { useBranding } from '@/lib/hooks/useBranding';
 
 export default function LoginForm() {
   const { login, isLoading } = useAuth();
+  const { branding } = useBranding();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -30,12 +33,12 @@ export default function LoginForm() {
   return (
     <div className="w-full max-w-md p-8 rounded-2xl glass-panel shadow-xl border border-border/40 animate-fade-in text-right">
       <div className="text-center mb-8">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 text-primary shadow-sm">
-          <LogIn className="h-6 w-6" />
+        <div className="mx-auto mb-4 flex justify-center">
+          <GeometricTLogoMark size="lg" logoUrl={branding.logoUrl} alt={branding.companyName} />
         </div>
         <h2 className="text-2xl font-bold tracking-tight text-foreground">مرحباً بك مجدداً</h2>
         <p className="mt-2 text-xs text-muted-foreground">
-          سجل الدخول إلى حسابك لإدارة ومتابعة مهامك اليومية
+          سجل الدخول إلى {branding.companyName || 'منصة إدارة المهام'} لمتابعة مهامك اليومية
         </p>
       </div>
 

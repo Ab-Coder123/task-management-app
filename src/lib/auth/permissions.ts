@@ -65,5 +65,15 @@ export function getPortalLabel(role?: UserRole | string | null): string {
 }
 
 export function getNavItemsForRole(role?: UserRole | string | null) {
-  return isManager(role) ? ADMIN_NAV_ITEMS : USER_NAV_ITEMS;
+  const canonical = normalizeRole(role);
+  if (canonical === 'super_admin') {
+    return [
+      ...ADMIN_NAV_ITEMS,
+      { label: 'الهوية والشعار', href: '/admin/branding', icon: 'Palette' },
+    ];
+  }
+  if (canonical === 'team_leader') {
+    return ADMIN_NAV_ITEMS;
+  }
+  return USER_NAV_ITEMS;
 }

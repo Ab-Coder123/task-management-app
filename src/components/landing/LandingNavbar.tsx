@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuthStore } from '@/lib/store/authStore';
 import { getHomeRoute } from '@/lib/auth/permissions';
 import ThemeToggle from '@/components/shared/ThemeToggle';
+import BrandIdentity from '@/components/shared/BrandLogo';
 import {
   ArrowLeft,
   Menu,
@@ -19,8 +20,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const NAV_LINKS = [
   { href: '/#how-it-works', label: 'كيف يعمل النظام' },
   { href: '/#features', label: 'المميزات' },
-  { href: '/#departments', label: 'أقسام الشركة' },
-  { href: '/#faq', label: 'الأسئلة الشائعة' },
+  { href: '/catalog', label: 'كتالوج النظام' },
+  { href: '/#pricing', label: 'التسعير' },
   { href: '/download', label: 'تحميل التطبيق' },
 ];
 
@@ -46,21 +47,9 @@ export default function LandingNavbar() {
       dir="rtl"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        {/* Brand Logo (Matches Browser Tab Icon ✔️) */}
+        {/* Brand Logo (Geometric T Monogram or Custom White-Label Logo) */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 dark:bg-slate-800/90 border border-primary/20 dark:border-transparent shadow-100 dark:shadow-200">
-            <span className="text-lg leading-none select-none" aria-hidden="true">
-              ✔️
-            </span>
-          </div>
-          <div className="text-right">
-            <span className="text-base font-extrabold text-foreground tracking-tight block leading-none">
-              مدير المهام
-            </span>
-            <span className="text-[10px] font-bold text-primary tracking-wider">
-              TaskSaaS
-            </span>
-          </div>
+          <BrandIdentity />
         </Link>
 
         {/* Desktop Nav Links */}

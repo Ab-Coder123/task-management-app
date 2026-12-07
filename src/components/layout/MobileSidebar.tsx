@@ -8,6 +8,7 @@ import { getHomeRoute, getNavItemsForRole, normalizeRole } from '@/lib/auth/perm
 import * as Icons from 'lucide-react';
 import { LogOut, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import BrandIdentity from '@/components/shared/BrandLogo';
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -46,12 +47,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               {/* Header with Close Button */}
               <div className="flex items-center justify-between pb-6 border-b border-border/40 mb-6">
                 <Link href={getHomeRoute(role)} onClick={onClose} className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 dark:bg-gradient-to-tr dark:from-primary dark:to-violet-500 border border-primary/20 dark:border-transparent text-primary dark:text-white shadow-200 transition-colors">
-                    <Icons.Trello className="h-5 w-5" />
-                  </div>
-                  <span className="text-lg font-bold tracking-tight text-foreground">
-                    مدير المهام
-                  </span>
+                  <BrandIdentity showSubtitle={false} />
                 </Link>
                 <button
                   onClick={onClose}
