@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PageHeader from '@/components/shared/PageHeader';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
-import BrandIdentity, { GeometricTLogoMark } from '@/components/shared/BrandLogo';
+import { GeometricTLogoMark } from '@/components/shared/BrandLogo';
 import { useBranding } from '@/lib/hooks/useBranding';
 import { useAuthStore } from '@/lib/store/authStore';
 import { isSuperAdmin } from '@/lib/auth/permissions';
@@ -283,11 +283,19 @@ export default function AdminBrandingPage() {
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-slate-900 space-y-3">
               <p className="text-[10px] font-bold text-slate-500">الظهور في الوضع الفاتح</p>
               <div className="flex items-center justify-between rounded-xl bg-white border border-slate-200/70 px-4 py-3 shadow-sm">
-                <BrandIdentity
-                  overrideName={companyName || 'مدير المهام'}
-                  overrideSubtitle={companySubtitle}
-                  overrideLogoUrl={logoUrl}
-                />
+                <div className="flex items-center gap-2.5">
+                  <GeometricTLogoMark size="md" logoUrl={logoUrl} alt={companyName} />
+                  <div>
+                    <p className="text-sm font-extrabold text-slate-900 leading-tight">
+                      {companyName || 'مدير المهام'}
+                    </p>
+                    {companySubtitle && (
+                      <p className="text-[10px] font-bold text-blue-600 leading-tight">
+                        {companySubtitle}
+                      </p>
+                    )}
+                  </div>
+                </div>
                 <span className="rounded-full bg-blue-600/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
                   معاينة
                 </span>
